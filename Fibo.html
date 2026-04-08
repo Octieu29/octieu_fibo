@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Fibo Tool</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 50px;
+      background: #111;
+      color: white;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: orange;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Fibonacci Calculator</h1>
+
+<input type="number" id="low" placeholder="Giá thấp">
+<input type="number" id="high" placeholder="Giá cao">
+<br>
+<button onclick="calc()">Tính</button>
+
+<h2 id="result"></h2>
+
+<script>
+function calc() {
+  let low = parseFloat(document.getElementById("low").value);
+  let high = parseFloat(document.getElementById("high").value);
+
+  let fibo = [0.236, 0.382, 0.5, 0.618, 0.786];
+  let result = "";
+
+  fibo.forEach(f => {
+    let price = high - (high - low) * f;
+    result += "Fibo " + f + ": " + price.toFixed(4) + "<br>";
+  });
+
+  document.getElementById("result").innerHTML = result;
+}
+</script>
+
+</body>
+</html>
